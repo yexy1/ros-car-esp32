@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Arguments -->
+  <arg name="model_path" default="$(find rl_navigation_pkg)/pytorch_models"/>
+  <arg name="model_name" default="TD3_robot"/>
+  <arg name="goal_x" default="1.0"/>
+  <arg name="goal_y" default="0.0"/>
+  <arg name="environment_dim" default="20"/>
+
+  <!-- Launch chassis bringup (real robot hardware) -->
+  <include file="$(find chassis_bringup)/launch/bringup.launch"/>
+
+  <!-- Launch laser driver (real YDLIDAR) -->
+  <include file="$(find ydlidar_ros_driver)/launch/lidar.launch"/>
+
+  <!-- Launch IMU calibration (optional) -->
+  <!-- <include file="$(find imu_calib)/launch/calibration.launch"/> -->
+
+  <!-- Static transforms -->
+  <node pkg="tf" type="static_transform_publisher" name="base_to_laser"
+        args="0.0 0.0 0.1 0.0 0.0 0.0 base_link laser_link 100"/>
+
+  <!-- RL Navigation Node -->
+  <node name="rl_navigation_node" pkg="rl_navigation_pkg" type="rl_navigation_node.py" output="screen">
+    <param name="model_path" value="$(arg model_path)"/>
+    <param name="model_name" value="$(arg model_name)"/>
+    <param name="goal_x" value="$(arg goal_x)"/>
+    <param name="goal_y" value="$(arg goal_y)"/>
+    <param name="environment_dim" value="$(arg environment_dim)"/>
+    <param name="goal_reached_dist" value="0.3"/>
+    <param name="collision_dist" value="0.35"/>
+  </node>
+
+  <!-- Rviz for visualization (optional) -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find rl_navigation_pkg)/config/rl_real_robot.rviz" if="$(optenv RVIZ)"/>
+
+</launch>

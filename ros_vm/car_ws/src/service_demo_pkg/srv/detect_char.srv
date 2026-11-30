@@ -1,0 +1,3 @@
+int8 detect_flag #请求
+---
+string char_type #响应

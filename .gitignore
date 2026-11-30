@@ -1,0 +1,30 @@
+# ESP-IDF build & local artifacts
+firmware/micu_ros_car/build/
+firmware/micu_ros_car/managed_components/
+firmware/micu_ros_car/install/
+sdkconfig.old
+*.elf
+*.bin
+*.map
+
+# ROS Catkin build & runtime artifacts
+**/build/
+**/build_isolated/
+**/devel/
+**/devel_isolated/
+**/install_isolated/
+ros_vm/car_ws/pts/
+ros_vm/car_ws/src/CMakeLists.txt
+
+# Python & C/C++ build intermediates
+__pycache__/
+*.py[cod]
+*$py.class
+*.o
+*.ii
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

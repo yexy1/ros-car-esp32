@@ -1,0 +1,54 @@
+# TD3 Training Parameters
+# These parameters are used for training the deep reinforcement learning model
+
+# Environment Parameters
+environment_dim: 20  # Number of laser sectors
+robot_dim: 4  # Robot state dimensions [distance, theta, linear_vel, angular_vel]
+state_dim: 24  # Total state dimensions (environment_dim + robot_dim)
+action_dim: 2  # Action dimensions [linear_velocity, angular_velocity]
+
+# Training Parameters
+max_timesteps: 5000000  # Maximum training steps
+max_ep: 500  # Maximum steps per episode
+eval_freq: 5000  # Evaluation frequency (steps)
+eval_ep: 10  # Number of evaluation episodes
+
+# Exploration Parameters
+expl_noise: 1.0  # Initial exploration noise
+expl_decay_steps: 500000  # Steps for exploration noise decay
+expl_min: 0.1  # Minimum exploration noise
+random_near_obstacle: true  # Enable random actions near obstacles
+
+# TD3 Algorithm Parameters
+batch_size: 40  # Mini-batch size
+discount: 0.99999  # Discount factor
+tau: 0.005  # Soft update coefficient
+policy_noise: 0.2  # Target policy smoothing noise
+noise_clip: 0.5  # Noise clip range
+policy_freq: 2  # Actor update frequency
+
+# Buffer Parameters
+buffer_size: 1000000  # Replay buffer size
+
+# Model Parameters
+file_name: "TD3_robot"  # Model file name
+save_model: true  # Save model during training
+load_model: false  # Load pre-trained model
+
+# Reward Parameters
+goal_reached_dist: 0.3  # Distance to consider goal reached
+collision_dist: 0.35  # Distance to consider collision
+goal_reward: 100.0  # Reward for reaching goal
+collision_reward: -100.0  # Reward for collision
+
+# Time Parameters
+time_delta: 0.1  # Time step for simulation
+
+# Robot Limits
+max_linear_velocity: 0.5  # Maximum linear velocity (m/s)
+max_angular_velocity: 1.0  # Maximum angular velocity (rad/s)
+min_linear_velocity: 0.0  # Minimum linear velocity (m/s)
+
+# Goal Parameters
+upper_bound: 5.0  # Upper bound for goal distance
+lower_bound: -5.0  # Lower bound for goal distance

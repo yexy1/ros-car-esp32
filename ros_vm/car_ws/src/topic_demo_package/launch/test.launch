@@ -1,0 +1,10 @@
+<launch>
+    <group ns="topic_ns">
+        <node pkg="topic_demo_package" type="gps_talker" name="gps_talker"  >
+            <remap from="/gps_talker" to="/yxy" />
+        </node>
+        <node pkg="topic_demo_package" type="gps_listener.py" name="gps_listener" output="screen" >
+            <remap from="/gps_talker" to="/yxy" />
+        </node>
+    </group>
+</launch>
