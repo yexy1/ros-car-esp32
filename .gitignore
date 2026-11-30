@@ -1,7 +1,7 @@
 # ESP-IDF build & local artifacts
-firmware/micu_ros_car/build/
-firmware/micu_ros_car/managed_components/
-firmware/micu_ros_car/install/
+firmware/ros_car/build/
+firmware/ros_car/managed_components/
+firmware/ros_car/install/
 sdkconfig.old
 *.elf
 *.bin

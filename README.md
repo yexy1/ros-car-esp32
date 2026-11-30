@@ -9,7 +9,7 @@
 ```text
 ros-car-esp32/
 ├── firmware/
-│   └── micu_ros_car/          # 本机本地运行的 ESP32-S3 下位机固件（ESP-IDF 工程 + YDLIDAR X2 文档）
+│   └── ros_car/               # 本机本地运行的 ESP32-S3 下位机固件（ESP-IDF 工程 + YDLIDAR X2 文档）
 ├── ros_vm/
 │   ├── car_ws/                # 本地虚拟机运行的 ROS 工作空间（底盘驱动、URDF、激光雷达、建图导航及通信桥接）
 │   └── catkin_class/          # 本地虚拟机中的 C++ / Makefile / CMake 练习代码
@@ -21,7 +21,7 @@ ros-car-esp32/
 
 ### 各模块说明
 
-1. **`firmware/micu_ros_car/`（下位机固件 — 本机运行）**
+1. **`firmware/ros_car/`（下位机固件 — 本机运行）**
    - 基于 ESP-IDF v5.5.5（目标芯片 `esp32s3`）。
    - 核心功能：
      - 双轮差速电机控制（默认启用 `USE_TB6612_DRIVER`，亦支持 DRV8833）与编码器闭环 PID 调速。
@@ -48,7 +48,7 @@ ros-car-esp32/
 
 ---
 
-## 硬件与关键参数（源自 `firmware/micu_ros_car/main/main.c`）
+## 硬件与关键参数（源自 `firmware/ros_car/main/main.c`）
 
 | 参数项 | 配置值 |
 | --- | --- |
@@ -67,11 +67,11 @@ ros-car-esp32/
 
 ### 1. 下位机固件编译与烧录（ESP-IDF）
 
-> 注意：`firmware/micu_ros_car/CMakeLists.txt` 中设置了 `set(IDF_COMPONENT_MANAGER "0")`。如果在本地没有 `managed_components/` 的环境下首次重新编译，请开启组件管理器或临时移除该设置，以便 ESP-IDF 自动拉取 `dependencies.lock` 中声明的依赖（`espressif/mdns`、`espressif/mpu6050`、`espressif/pid_ctrl`、`espressif/bdc_motor`）。  
-> 使用前请按实际网络环境检查 `firmware/micu_ros_car/components/wifi/include/wifi.h` 中的 Wi-Fi 配置。
+> 注意：`firmware/ros_car/CMakeLists.txt` 中设置了 `set(IDF_COMPONENT_MANAGER "0")`。如果在本地没有 `managed_components/` 的环境下首次重新编译，请开启组件管理器或临时移除该设置，以便 ESP-IDF 自动拉取 `dependencies.lock` 中声明的依赖（`espressif/mdns`、`espressif/mpu6050`、`espressif/pid_ctrl`、`espressif/bdc_motor`）。  
+> 使用前请按实际网络环境检查 `firmware/ros_car/components/wifi/include/wifi.h` 中的 Wi-Fi 配置。
 
 ```bash
-cd firmware/micu_ros_car
+cd firmware/ros_car
 idf.py set-target esp32s3
 idf.py build
 idf.py -p <串口端口> flash monitor
