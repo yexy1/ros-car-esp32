@@ -105,5 +105,5 @@ source devel/setup.bash
 
 ## 说明与致谢
 
-- 本仓库完整保留了原始源码文件与各子模块的原有版权及开源协议声明（如 `ESP-IDF` 组件、`YDLidar-SDK`、`ydlidar_ros_driver`、`imu_calib`、`esp32_i2c_rw` 以及米醋电子工作室参考代码等）。
+- 本仓库完整保留了原始源码文件与各子模块的原有版权及开源协议声明（如 `ESP-IDF` 组件、`YDLidar-SDK`、`ydlidar_ros_driver`、`imu_calib`、`esp32_i2c_rw` 等）。
 - 仓库已清理本地编译产物（`build/`、`devel/`、`managed_components/` 等）与嵌套 `.git` 目录，仅保留源码、文档与 PCB 生产文件。
