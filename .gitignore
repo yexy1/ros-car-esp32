@@ -28,3 +28,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local raw demo videos (embedded via GitHub attachments in README.md)
+MP4/

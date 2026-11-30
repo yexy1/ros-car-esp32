@@ -4,6 +4,18 @@
 
 ---
 
+## 演示视频
+
+### 1. 自动循迹 + 避障功能演示
+
+https://github.com/user-attachments/assets/20718a69-647a-4f0b-aa12-5f46fbcf4ad2
+
+### 2. 强化学习训练演示
+
+https://github.com/user-attachments/assets/2c0a1773-f27b-4dff-8a72-d8352de727e0
+
+---
+
 ## 目录结构
 
 ```text
